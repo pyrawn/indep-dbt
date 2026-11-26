@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: stg_ventas_2024
+    description: "Staging of INDEP_5_Resultados_de_Ventas.csv: renamed columns, typed values and result reduced to 3 values. No joins and no deduplication."
+    columns:
+      - name: anio
+        data_tests: [not_null]
+      - name: evento
+        data_tests: [not_null]
+      - name: lote
+        description: Lot number inside its event.
+        data_tests: [not_null]
+      - name: fecha_fallo
+        description: Award date, cast to DATE.
+        data_tests: [not_null]
+      - name: precio_salida_mxn
+        description: Starting price in MXN (DECIMAL).
+        data_tests: [not_null]
+      - name: resultado
+        description: "Result reduced to Vendido, Desierto or Otro / sin venta."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+  - name: stg_ventas_2025_nov
+    description: "Staging of resultado_eventos_comerciales_noviembre_2025.csv: renamed columns, typed values and result reduced to 3 values. No joins and no deduplication."
+    columns:
+      - name: anio
+        data_tests: [not_null]
+      - name: evento
+        data_tests: [not_null]
+      - name: lote
+        description: Lot number inside its event.
+        data_tests: [not_null]
+      - name: fecha_fallo
+        description: Award date, cast to DATE.
+        data_tests: [not_null]
+      - name: precio_salida_mxn
+        description: Starting price in MXN (DECIMAL).
+        data_tests: [not_null]
+      - name: resultado
+        description: "Result reduced to Vendido, Desierto or Otro / sin venta."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+  - name: stg_ventas_2025
+    description: "Staging of b2_resultado_eventos_comerciales_2025.csv: renamed columns, typed values and result reduced to 3 values. No joins and no deduplication."
+    columns:
+      - name: anio
+        data_tests: [not_null]
+      - name: evento
+        data_tests: [not_null]
+      - name: lote
+        description: Lot number inside its event.
+        data_tests: [not_null]
+      - name: fecha_fallo
+        description: Award date, cast to DATE.
+        data_tests: [not_null]
+      - name: precio_salida_mxn
+        description: Starting price in MXN (DECIMAL).
+        data_tests: [not_null]
+      - name: resultado
+        description: "Result reduced to Vendido, Desierto or Otro / sin venta."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+  - name: stg_ventas_2026_may
+    description: "Staging of b3_resultado_eventos_comerciales_mayo_2026.csv: renamed columns, typed values and result reduced to 3 values. No joins and no deduplication."
+    columns:
+      - name: anio
+        data_tests: [not_null]
+      - name: evento
+        data_tests: [not_null]
+      - name: lote
+        description: Lot number inside its event.
+        data_tests: [not_null]
+      - name: fecha_fallo
+        description: Award date, cast to DATE.
+        data_tests: [not_null]
+      - name: precio_salida_mxn
+        description: Starting price in MXN (DECIMAL).
+        data_tests: [not_null]
+      - name: resultado
+        description: "Result reduced to Vendido, Desierto or Otro / sin venta."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+  - name: stg_ventas_2026_ago
+    description: "Staging of b2_resultado_eventos_comerciales_7_agosto_2026.csv: renamed columns, typed values and result reduced to 3 values. No joins and no deduplication."
+    columns:
+      - name: anio
+        data_tests: [not_null]
+      - name: evento
+        data_tests: [not_null]
+      - name: lote
+        description: Lot number inside its event.
+        data_tests: [not_null]
+      - name: fecha_fallo
+        description: Award date, cast to DATE.
+        data_tests: [not_null]
+      - name: precio_salida_mxn
+        description: Starting price in MXN (DECIMAL).
+        data_tests: [not_null]
+      - name: resultado
+        description: "Result reduced to Vendido, Desierto or Otro / sin venta."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]

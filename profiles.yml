@@ -1,0 +1,8 @@
+indep_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "indep.duckdb"   # relative to this file, created on first run
+      schema: main
+      threads: 4

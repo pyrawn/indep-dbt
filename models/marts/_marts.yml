@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: fct_eventos
+    description: >
+      Final table with one row per lot offered in an event by INDEP between
+      2024 and 2026, ready for analysis. A good that is offered again in a later
+      event (for example after a desierto) counts once per event.
+    columns:
+      - name: lote_id
+        description: Unique key of the lot.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_lotes_unificados')
+                field: lote_id
+      - name: anio
+        description: Year of the award (fallo).
+        data_tests: [not_null]
+      - name: tipo_evento
+        description: Subasta a Martillo, Subasta Electrónica, Licitación Pública or Adjudicación Directa.
+        data_tests: [not_null]
+      - name: evento
+        description: Event code (for example SMM 7/24) or session name.
+        data_tests: [not_null]
+      - name: fecha_convocatoria
+        description: Date the event was announced. Missing in 2 lots of 2024.
+      - name: fecha_fallo
+        description: Date the result was awarded.
+        data_tests: [not_null]
+      - name: dias_convocatoria_a_fallo
+        description: Days between announcement and award.
+      - name: tipo_bien
+        description: Bienes Muebles, Bienes Inmuebles or Activos Financieros.
+        data_tests: [not_null]
+      - name: estado_bien
+        description: >
+          State where the asset is located (official name). "Región (sin estado)"
+          when the source only names a region such as Noreste or Golfo.
+      - name: resultado
+        description: Vendido, Desierto or Otro / sin venta (baja, retirado, venta cancelada).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+      - name: es_vendido
+        description: 1 if the lot was sold, 0 otherwise.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: precio_salida_mxn
+        description: Starting price in MXN.
+        data_tests: [not_null]
+      - name: precio_venta_mxn
+        description: Sale price in MXN; NULL when the lot was not sold.
+      - name: sobreprecio_mxn
+        description: precio_venta_mxn minus precio_salida_mxn, only for sold lots.
+      - name: sobreprecio_pct
+        description: precio_venta_mxn / precio_salida_mxn - 1, only for sold lots.
+      - name: estado_comprador
+        description: State where the buyer lives; NULL when not sold or unknown.
+
+  - name: agg_ventas_por_anio
+    description: Summary of lots, sale rate, amount sold and overprice by year.
+    columns:
+      - name: anio
+        data_tests: [unique, not_null]
+      - name: tasa_venta
+        description: "lotes_vendidos / lotes_ofertados. Per offer, not per distinct good: a good offered in two events counts twice, and withdrawn lots (Otro / sin venta) stay in the denominator."
+      - name: sobreprecio_pct
+        description: Weighted overprice, sum of sale prices / sum of starting prices of sold lots - 1.
+
+  - name: agg_ventas_por_tipo_evento
+    description: Same measures by event type.
+    columns:
+      - name: tipo_evento
+        data_tests: [unique, not_null]
+
+  - name: agg_ventas_por_tipo_bien
+    description: Same measures by asset type.
+    columns:
+      - name: tipo_bien
+        data_tests: [unique, not_null]

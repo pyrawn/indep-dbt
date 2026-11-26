@@ -1,0 +1,32 @@
+version: 2
+
+seeds:
+  - name: raw_ventas_2024
+    description: >
+      INDEP_5_Resultados_de_Ventas.csv exactly as published (18,275 rows, lot
+      awards from Jan to Oct 2024). Column names have no underscores and the buyer
+      state comes twice: estadocomprador (raw) and estadocomprador_etq (cleaned label).
+  - name: raw_ventas_2025_nov
+    description: >
+      resultado_eventos_comerciales_noviembre_2025.csv as published (4,844 rows).
+      An earlier cut of the 2025 file: every lot in it appears again in raw_ventas_2025.
+  - name: raw_ventas_2025
+    description: >
+      b2_resultado_eventos_comerciales_2025.csv as published (5,235 rows, awards
+      from Aug to Dec 2025). Starts with a UTF-8 BOM.
+  - name: raw_ventas_2026_may
+    description: >
+      b3_resultado_eventos_comerciales_mayo_2026.csv as published (967 rows).
+      An earlier cut of the 2026 file: every lot in it appears again in raw_ventas_2026_ago.
+  - name: raw_ventas_2026_ago
+    description: >
+      b2_resultado_eventos_comerciales_7_agosto_2026.csv as published (1,425 rows,
+      awards from Jan to Jul 2026). In 458 rows tipo_evento and evento are swapped.
+  - name: catalogo_estados
+    description: >
+      Reference table written for this project (not an INDEP file). Maps every
+      spelling of a state found in the raw files (uppercase, no accents) to its
+      official name and ISO 3166-2 code.
+    columns:
+      - name: nombre_fuente
+        data_tests: [unique, not_null]

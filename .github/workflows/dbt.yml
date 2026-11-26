@@ -1,0 +1,66 @@
+name: dbt build
+
+# Every push and pull request builds the project from scratch (seeds, models
+# and all tests) on a fresh DuckDB file. Pushes to main also publish the dbt
+# docs site to GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dbt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt
+        run: pip install -r requirements.txt
+
+      - name: dbt debug
+        run: dbt debug --profiles-dir .
+
+      - name: dbt build (seeds, models and tests)
+        run: dbt build --profiles-dir .
+
+      - name: dbt docs generate
+        run: dbt docs generate --profiles-dir . --static
+
+      - name: Prepare docs site
+        run: |
+          mkdir -p _site
+          cp target/static_index.html _site/index.html
+
+      - name: Upload docs artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

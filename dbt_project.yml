@@ -1,0 +1,81 @@
+name: indep_dbt
+version: "1.0.0"
+config-version: 2
+
+profile: indep_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+docs-paths: ["docs", "models"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+seeds:
+  indep_dbt:
+    +schema: raw
+    # Raw INDEP files are loaded exactly as published: every column as text,
+    # so no value is altered or coerced before the staging layer.
+    raw_ventas_2024:
+      +column_types: &all_text_2024
+        consecutivo: varchar
+        anio: varchar
+        tipoevento: varchar
+        evento: varchar
+        fechaconvocatoria: varchar
+        fechafallo: varchar
+        tipobien: varchar
+        subtipobien: varchar
+        lote: varchar
+        descripcionlote: varchar
+        estado: varchar
+        entidadtransferente: varchar
+        preciosalidamontoenmxn: varchar
+        resultado: varchar
+        precioventamontoenmxn: varchar
+        estadocomprador: varchar
+        estadocomprador_etq: varchar
+    raw_ventas_2025_nov:
+      +column_types: &all_text
+        consecutivo: varchar
+        anio: varchar
+        tipo_evento: varchar
+        evento: varchar
+        fecha_convocatoria: varchar
+        fecha_fallo: varchar
+        tipo_bien: varchar
+        subtipo_bien: varchar
+        lote: varchar
+        descripcion_lote: varchar
+        estado: varchar
+        entidad_transferente: varchar
+        precio_salida_monto_mxn: varchar
+        resultado: varchar
+        precio_venta_monto_mxn: varchar
+        estado_donde_radica_comprador: varchar
+    raw_ventas_2025:
+      +column_types: *all_text
+    raw_ventas_2026_may:
+      +column_types: *all_text
+    raw_ventas_2026_ago:
+      +column_types: *all_text
+    catalogo_estados:
+      +column_types:
+        nombre_fuente: varchar
+        estado: varchar
+        clave_iso: varchar
+
+models:
+  indep_dbt:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

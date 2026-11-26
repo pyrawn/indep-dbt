@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_lotes_unificados
+    description: >
+      All five files unioned into one row per lot. Fixes swapped tipo_evento /
+      evento columns (458 rows of the Aug 2026 file), normalizes event type,
+      asset type and states (unknown values become NULL so tests catch them),
+      builds lote_id, drops the repeated SEI 1/24 block (lots 1..213 listed
+      again as 10001..10213) and keeps the row of the most recent cut for each lot.
+    columns:
+      - name: lote_id
+        description: "Unique key of a lot: md5(anio | evento_clave | lote)."
+        data_tests: [unique, not_null]
+      - name: evento_clave
+        description: "Event code used in the key: uppercase, no accents, '/' and '-' treated alike, no leading zeros (SEI 01-24 -> SEI 1/24)."
+      - name: orden_corte
+        description: "Global order of the source cut (1 = 2024 file, 2 = Nov 2025, 3 = full 2025, 4 = May 2026, 5 = Aug 2026). The highest wins in dedup."
+      - name: anio
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2024, 2025, 2026]
+                quote: false
+      - name: tipo_evento
+        description: Event type normalized to four categories.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Subasta a Martillo", "Subasta Electrónica", "Licitación Pública", "Adjudicación Directa"]
+      - name: evento
+        data_tests: [not_null]
+      - name: tipo_bien
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Bienes Muebles", "Bienes Inmuebles", "Activos Financieros"]
+      - name: resultado
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Vendido", "Desierto", "Otro / sin venta"]
+      - name: columnas_intercambiadas
+        description: True when the source row had tipo_evento and evento swapped and was corrected.
+      - name: versiones_en_archivos
+        description: How many rows across the five files described this same lot before deduplication.
+      - name: archivo_origen
+        description: File the kept row comes from (the most recent version of the lot).
+      - name: tipo_bien_original
+        description: Asset type as written in the source file.
+      - name: estado_bien_original
+        description: State of the asset as written in the source file.
+      - name: estado_comprador_original
+        description: Buyer state as written in the source file.
