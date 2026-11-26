@@ -164,6 +164,13 @@ site/           copia estática de dbt docs (abre index.html sin conexión)
 
 Resultados de eventos comerciales publicados por el INDEP como datos abiertos del Gobierno de México. Los archivos originales se incluyen sin cambios en `seeds/` para que el proyecto sea reproducible.
 
+## Licencia
+
+* **Código y documentación** (modelos, macros, tests, configuración, docs y `seeds/catalogo_estados.csv`): [MIT](LICENSE).
+* **Datos fuente del INDEP** (`seeds/raw_ventas_*.csv`): datos abiertos del Gobierno de México bajo la [Licencia de Libre Uso MX](https://datos.gob.mx/libreusomx), que pide citar la fuente. Detalles y atribución en [`DATA_LICENSE.md`](DATA_LICENSE.md).
+
+Este proyecto no está afiliado ni respaldado por el INDEP.
+
 ---
 
 Hecho por Julio De Aquino con apoyo de Claude (Anthropic).

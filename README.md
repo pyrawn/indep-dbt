@@ -164,6 +164,13 @@ site/           a prebuilt static copy of the dbt docs (open index.html offline)
 
 Results of commercial events (*resultados de eventos comerciales*) published by INDEP as open data from the Government of Mexico. The raw files are included unchanged in `seeds/` so the project is reproducible.
 
+## License
+
+* **Code and documentation** (models, macros, tests, configuration, docs and `seeds/catalogo_estados.csv`): [MIT](LICENSE).
+* **INDEP source data** (`seeds/raw_ventas_*.csv`): Mexican government open data under the [Licencia de Libre Uso MX](https://datos.gob.mx/libreusomx), which requires crediting the source. Details and attribution in [`DATA_LICENSE.md`](DATA_LICENSE.md).
+
+This project is not affiliated with or endorsed by INDEP.
+
 ---
 
 Built by Julio De Aquino with assistance from Claude (Anthropic).
